@@ -1,10 +1,10 @@
 export type OrderStatus =
+  | "주문완료"
   | "결제완료"
   | "상품준비중"
   | "배송중"
   | "배송완료"
-  | "취소완료"
-  | "주문완료";
+  | "취소완료";
 
 export type OrderItem = {
   productId: number;
@@ -22,4 +22,16 @@ export type Order = {
   totalPrice: number;
   createdAt: string;
   status: OrderStatus;
+};
+
+export type OrderCardProps = {
+  order: Order;
+  onStatusChange: (
+    orderId: number,
+    newStatus: OrderStatus,
+  ) => void | Promise<Order | null>;
+};
+
+export type OrderItemListProps = {
+  items: OrderItem[];
 };

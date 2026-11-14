@@ -1,4 +1,4 @@
-import type { Product } from "@/types/product";
+import type { Product } from "@/src/types/product";
 import Image from "next/image";
 import Link from "next/link";
 

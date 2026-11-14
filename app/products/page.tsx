@@ -1,5 +1,5 @@
-import ProductCard from "@/components/product/ProductCard";
-import { products } from "@/data/products";
+import ProductCard from "@/src/components/product/ProductCard";
+import { products } from "@/src/data/products";
 
 export default function ProductsPage() {
   return (

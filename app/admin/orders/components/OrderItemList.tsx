@@ -1,6 +1,6 @@
-import { OrderItem } from "@/types/order";
+import type { OrderItemListProps } from "@/types/order";
 
-export default function OrderItemList({ items }: { items: OrderItem[] }) {
+export default function OrderItemList({ items }: OrderItemListProps) {
   return (
     <div className="space-y-3">
       {items.map((item) => {

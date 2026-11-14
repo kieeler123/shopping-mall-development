@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { fetchOrderById, type Order } from "../../lib/orders";
+import { fetchOrderById, type SimpleOrder } from "@/lib/orders";
 
 export default function OrderSearch() {
   const [id, setId] = useState("");
-  const [order, setOrder] = useState<Order | null>(null);
+  const [order, setOrder] = useState<SimpleOrder | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 

@@ -1,10 +1,13 @@
-export type Order = {
+export type SimpleOrderStatus = "PENDING" | "SHIPPED" | "DELIVERED";
+
+export type SimpleOrder = {
   id: number;
   product: string;
   price: number;
+  status: SimpleOrderStatus;
 };
 
-export async function fetchOrders(): Promise<Order[]> {
+export async function fetchOrders(): Promise<SimpleOrder[]> {
   let response: Response;
 
   // 1. 서버 연결 시도
@@ -33,7 +36,7 @@ export async function fetchOrders(): Promise<Order[]> {
 
   // 3. 성공 응답 JSON 확인
   try {
-    const data: { orders: Order[] } = await response.json();
+    const data: { orders: SimpleOrder[] } = await response.json();
 
     if (!Array.isArray(data.orders)) {
       throw new Error("잘못된 응답 형식");
@@ -45,7 +48,7 @@ export async function fetchOrders(): Promise<Order[]> {
   }
 }
 
-export async function fetchOrderById(id: string): Promise<Order> {
+export async function fetchOrderById(id: string): Promise<SimpleOrder> {
   let response: Response;
 
   try {
@@ -71,7 +74,7 @@ export async function fetchOrderById(id: string): Promise<Order> {
   }
 
   try {
-    const data: { order?: Order } = await response.json();
+    const data: { order?: SimpleOrder } = await response.json();
 
     if (!data.order) {
       throw new Error("주문 데이터 없음");

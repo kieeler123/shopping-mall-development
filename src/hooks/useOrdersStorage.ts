@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import type { Order } from "@/types/order";
+import type { Order } from "@/src/types/order";
 
 const EMPTY_ORDERS: Order[] = [];
 const EMPTY_SNAPSHOT = "[]";

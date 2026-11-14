@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { CartItem } from "@/types/cart";
+import type { CartItem } from "@/src/types/cart";
 
 type AddToCartProps = {
   productId: number;

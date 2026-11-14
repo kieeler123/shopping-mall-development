@@ -1,10 +1,10 @@
 "use client";
 
-import { products } from "@/data/products";
-import { Order } from "@/types/order";
+import { products } from "@/src/data/products";
+import { Order } from "@/src/types/order";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { useCartStorage } from "@/hooks/useCartStorage";
+import { useCartStorage } from "@/src/hooks/useCartStorage";
 
 export default function CheckoutPage() {
   const router = useRouter();

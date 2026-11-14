@@ -2,6 +2,8 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+긴경로허용:git config core.longpaths true
+
 First, run the development server:
 
 ```bash

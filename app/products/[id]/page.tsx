@@ -1,5 +1,5 @@
-import AddToCart from "@/components/product/AddToCart";
-import { products } from "@/data/products";
+import AddToCart from "@/src/components/product/AddToCart";
+import { products } from "@/src/data/products";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 

@@ -4,7 +4,14 @@ import useOrders from "./hooks/useOrders";
 import OrderCard from "./components/OrderCard";
 
 export default function AdminOrdersPage() {
-  const { orders, isLoading, error, updateOrderStatus } = useOrders();
+  const {
+    orders,
+    isLoading,
+    error,
+    updateError,
+    updatingOrderId,
+    updateOrderStatus,
+  } = useOrders();
 
   return (
     <main className="min-h-screen bg-gray-100 px-6 py-10">
@@ -21,6 +28,12 @@ export default function AdminOrdersPage() {
 
         {error && <p>오류: {error}</p>}
 
+        {updateError && (
+          <p role="alert" className="text-red-600">
+            상태 변경 오류: {updateError}
+          </p>
+        )}
+
         {!isLoading && !error && orders.length === 0 && <p>주문이 없습니다.</p>}
 
         {!isLoading && !error && orders.length > 0 && (
@@ -30,6 +43,7 @@ export default function AdminOrdersPage() {
                 key={order.id}
                 order={order}
                 onStatusChange={updateOrderStatus}
+                isUpdating={updatingOrderId === order.id}
               />
             ))}
           </div>

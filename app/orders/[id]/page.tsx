@@ -1,7 +1,7 @@
 "use client";
 
-import { useOrdersStorage } from "@/hooks/useOrdersStorage";
-import type { Order } from "@/types/order";
+import { useOrdersStorage } from "@/src/hooks/useOrdersStorage";
+import type { Order, OrderItem } from "@/src/types/order";
 import { useParams, useRouter } from "next/navigation";
 
 export default function OrderDetailPage() {
@@ -75,7 +75,7 @@ export default function OrderDetailPage() {
         <h2>주문 상품</h2>
 
         <ul>
-          {order.items.map((item) => (
+          {order.items.map((item: OrderItem) => (
             <li key={item.productId}>
               <p>상품명: {item.name}</p>
               <p>가격: {item.price.toLocaleString()}원</p>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import type { CartItem } from "@/types/cart";
+import type { CartItem } from "@/src/types/cart";
 
 const EMPTY_CART: CartItem[] = [];
 const SERVER_SNAPSHOT = "[]";

@@ -1,35 +1,48 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-
-import type { Order, OrderStatus } from "@/types/order";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { Order, OrderStatus } from "@/src/types/order";
 
 export default function useOrders() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [updateError, setUpdateError] = useState<string | null>(null);
+  const [updatingOrderId, setUpdatingOrderId] = useState<number | null>(null);
+
+  const updatingRef = useRef(false);
 
   useEffect(() => {
     const controller = new AbortController();
 
     async function loadOrders(): Promise<void> {
       try {
-        const response = await fetch("/api/orders", {
+        const response = await fetch("/api/admin/orders", {
           signal: controller.signal,
+          cache: "no-store",
         });
 
         if (!response.ok) {
           throw new Error(`주문 목록 조회 실패: ${response.status}`);
         }
 
-        const data: Order[] = await response.json();
+        const data: unknown = await response.json();
+
+        if (
+          typeof data !== "object" ||
+          data === null ||
+          !("orders" in data) ||
+          !Array.isArray(data.orders)
+        ) {
+          throw new Error("잘못된 주문 응답 형식입니다.");
+        }
 
         if (!controller.signal.aborted) {
-          setOrders(data);
+          setOrders(data.orders as Order[]);
         }
-      } catch (error: unknown) {
+      } catch (err: unknown) {
         if (!controller.signal.aborted) {
-          setError(getErrorMessage(error));
+          setError(getErrorMessage(err));
         }
       } finally {
         if (!controller.signal.aborted) {
@@ -47,10 +60,17 @@ export default function useOrders() {
 
   const updateOrderStatus = useCallback(
     async (id: number, status: OrderStatus): Promise<Order | null> => {
-      setError(null);
+      if (updatingRef.current) {
+        return null;
+      }
+
+      updatingRef.current = true;
+
+      setUpdateError(null);
+      setUpdatingOrderId(id);
 
       try {
-        const response = await fetch(`/api/orders/${id}`, {
+        const response = await fetch(`/api/admin/orders/${id}`, {
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",
@@ -71,9 +91,12 @@ export default function useOrders() {
         );
 
         return updatedOrder;
-      } catch (error: unknown) {
-        setError(getErrorMessage(error));
+      } catch (err: unknown) {
+        setUpdateError(getErrorMessage(err));
         return null;
+      } finally {
+        updatingRef.current = false;
+        setUpdatingOrderId(null);
       }
     },
     [],
@@ -83,6 +106,8 @@ export default function useOrders() {
     orders,
     isLoading,
     error,
+    updateError,
+    updatingOrderId,
     updateOrderStatus,
   };
 }

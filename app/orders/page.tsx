@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { fetchOrders, type Order } from "../../lib/orders";
+import { fetchOrders, SimpleOrder } from "@/lib/orders";
 
 import OrderSearch from "./OrderSearch";
 
 export default function OrdersPage() {
-  const [orders, setOrders] = useState<Order[]>([]);
+  const [orders, setOrders] = useState<SimpleOrder[]>([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [retry, setRetry] = useState(0);

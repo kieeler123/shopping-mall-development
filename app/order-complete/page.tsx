@@ -1,6 +1,7 @@
 "use client";
 
-import { useOrdersStorage } from "@/hooks/useOrdersStorage";
+import { useOrdersStorage } from "@/src/hooks/useOrdersStorage";
+import { OrderItem } from "@/src/types/order";
 
 export default function OrderCompletePage() {
   const { orders, isReady } = useOrdersStorage();
@@ -40,7 +41,7 @@ export default function OrderCompletePage() {
         <h2>주문 상품</h2>
 
         <ul>
-          {order.items.map((item) => (
+          {order.items.map((item: OrderItem) => (
             <li key={item.productId}>
               <p>상품명: {item.name}</p>
               <p>가격: {item.price.toLocaleString()}원</p>

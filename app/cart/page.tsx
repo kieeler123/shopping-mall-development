@@ -1,8 +1,8 @@
 "use client";
 
-import { useCartStorage } from "@/hooks/useCartStorage";
-import { products } from "@/data/products";
-import type { CartItem } from "@/types/cart";
+import { useCartStorage } from "@/src/hooks/useCartStorage";
+import { products } from "@/src/data/products";
+import type { CartItem } from "@/src/types/cart";
 import Link from "next/link";
 
 export default function CartPage() {
