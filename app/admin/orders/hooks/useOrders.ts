@@ -12,13 +12,14 @@ export default function useOrders() {
 
   const updatingRef = useRef(false);
 
-  useEffect(() => {
-    const controller = new AbortController();
+  const loadOrders = useCallback(
+    async (signal?: AbortSignal): Promise<void> => {
+      setIsLoading(true);
+      setError(null);
 
-    async function loadOrders(): Promise<void> {
       try {
         const response = await fetch("/api/admin/orders", {
-          signal: controller.signal,
+          signal,
           cache: "no-store",
         });
 
@@ -37,26 +38,34 @@ export default function useOrders() {
           throw new Error("잘못된 주문 응답 형식입니다.");
         }
 
-        if (!controller.signal.aborted) {
+        if (!signal?.aborted) {
           setOrders(data.orders as Order[]);
         }
       } catch (err: unknown) {
-        if (!controller.signal.aborted) {
+        if (!signal?.aborted) {
           setError(getErrorMessage(err));
+          throw err;
         }
       } finally {
-        if (!controller.signal.aborted) {
+        if (!signal?.aborted) {
           setIsLoading(false);
         }
       }
-    }
+    },
+    [],
+  );
 
-    void loadOrders();
+  useEffect(() => {
+    const controller = new AbortController();
+
+    void loadOrders(controller.signal).catch(() => {
+      // 오류는 loadOrders 내부에서 처리
+    });
 
     return () => {
       controller.abort();
     };
-  }, []);
+  }, [loadOrders]);
 
   const updateOrderStatus = useCallback(
     async (id: number, status: OrderStatus): Promise<Order | null> => {
@@ -109,6 +118,7 @@ export default function useOrders() {
     updateError,
     updatingOrderId,
     updateOrderStatus,
+    refetch: loadOrders, // 추가
   };
 }
 

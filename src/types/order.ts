@@ -35,3 +35,8 @@ export type OrderCardProps = {
 export type OrderItemListProps = {
   items: OrderItem[];
 };
+
+export type CreateOrderInput = Pick<
+  Order,
+  "name" | "phone" | "address" | "items"
+>;
