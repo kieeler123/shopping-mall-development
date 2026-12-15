@@ -63,3 +63,39 @@ export async function PATCH(
 
   return NextResponse.json(order, { status: 200 });
 }
+
+export async function DELETE(
+  _request: NextRequest,
+  context: { params: Promise<{ id: string }> },
+) {
+  // 1. URL에서 주문 ID 추출
+  const { id } = await context.params;
+  const orderId = Number(id);
+
+  // 2. 주문 ID 유효성 검사
+  if (!Number.isSafeInteger(orderId) || orderId <= 0) {
+    return NextResponse.json(
+      { success: false, error: "올바른 주문 ID를 입력하세요." },
+      { status: 400 },
+    );
+  }
+
+  // 3. 삭제할 주문의 배열 인덱스 검색
+  const orderIndex = adminOrders.findIndex((item) => item.id === orderId);
+
+  // 4. 삭제 대상 존재 여부 확인
+  if (orderIndex === -1) {
+    return NextResponse.json(
+      { success: false, error: "주문을 찾을 수 없습니다." },
+      { status: 404 },
+    );
+  }
+
+  // 5. 해당 주문 한 개 삭제
+  adminOrders.splice(orderIndex, 1);
+
+  // 6. 삭제 성공 응답
+  return new NextResponse(null, {
+    status: 204,
+  });
+}
